@@ -1,0 +1,133 @@
+.block > input{
+  display: block;
+}
+
+.reg{
+  display: none;
+}
+.main__page{
+  display: flex;
+}
+@media (max-width: 600px) {
+  .main__page{
+    display: block;
+  }
+}
+
+/* Исходное состояние: чуть прозрачный
+body > #root > * {
+  opacity: 0;
+  animation: fadeInPage 1s ease forwards;
+}
+
+/* Анимация появления */
+/* @keyframes fadeInPage {
+  to {
+    opacity: 1;
+  }
+} */ 
+
+/* Общее */
+body {
+}
+
+.logoNameLo {
+  font-family: 'Neue Machina Regular', sans-serif;
+  color: #000000;
+  text-align: center;
+  font-size: 3rem;
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+.reg, .login {
+  font-family: 'Neue Machina Regular', sans-serif;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+  padding: 30px 25px;
+  max-width: 400px;
+  margin: 30px auto;
+  text-align: center;
+  transition: all 0.4s ease;
+}
+
+.reg:hover, .login:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.reg h2, .login h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.blockLogin {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.blockLogin input {
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: 1.5px solid #ccc;
+  border-radius: 12px;
+  transition: border-color 0.3s ease;
+}
+
+.blockLogin input:focus {
+  border-color: #000;
+  outline: none;
+}
+
+.btnLogin {
+  font-family: 'Neue Machina Regular', sans-serif;
+  padding: 12px 20px;
+  font-size: 1rem;
+  background-color: #000000;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+
+.btnLogin:hover {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1.5px solid #000000;
+}
+
+.regLinkLog {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 600;
+  color: #333;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.regLinkLog:hover {
+  color: #000000;
+  border-bottom: 1px solid #000;
+}
+
+/* Анимация фона (не обязательно, но красиво) */
+@keyframes fadeInPage {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+motion.div {
+  animation: fadeInPage 0.5s ease;
+}

@@ -1,0 +1,73 @@
+.account__page h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  font-family: "Neue Machina Regular", sans-serif;
+}
+
+.balance-blockap {
+  font-weight: 500;
+  font-size: 18px;
+  margin: 15px 0;
+}
+
+.account__page b {
+  color: #333;
+}
+
+.account__page button {
+  margin-top: 20px;
+  padding: 14px 28px;
+  border: 1px solid #000000;
+  background: #ffffff;
+  color: #333;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.account__page button:hover {
+  background: #000000;
+  color: white;
+}
+
+.dfff {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Баннер */
+.bannermpa {
+  position: relative;
+  overflow: hidden;
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  color: #fff;
+  margin-bottom: 30px;
+  background: url('https://images.pexels.com/photos/417267/pexels-photo-417267.jpeg?cs=srgb&dl=pexels-pixabay-417267.jpg&fm=jpg') no-repeat center center/cover;
+  transition: all 0.3s ease;
+}
+
+.bannermpa:hover {
+  padding: 110px 40px;
+}
+
+.bannermpa::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5); /* затемнение 50% */
+  z-index: 0;
+}
+
+.bannermpa > * {
+  position: relative;
+  z-index: 1;
+}
+
+.dfff p {
+  color: #ff3b3b;
+  font-weight: bold;
+}

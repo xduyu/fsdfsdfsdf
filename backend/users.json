@@ -1,0 +1,198 @@
+[
+  [
+    {
+      "id": "5722dbe6-dbbc-4bae-a9d5-89e204c677ed",
+      "name": "1",
+      "surname": "1",
+      "password": "1",
+      "cards": [
+        {
+          "id": "2279aee4-3820-4ab1-bd9e-58447c7e3244",
+          "number": "CARD-961755",
+          "balance": 0
+        }
+      ],
+      "rank": "ga_admin",
+      "banned": true,
+      "cryptos": [
+        {
+          "cryptoId": "eBa",
+          "cryptoName": "eBank Coin",
+          "amountCrypto": 3000
+        }
+      ],
+      "loans": [
+        {
+          "loanId": "910cfc70-08be-4d6b-8d46-628bd7ab7a74",
+          "cardId": "2279aee4-3820-4ab1-bd9e-58447c7e3244",
+          "amount": 5000,
+          "takenAt": "2025-06-27T09:20:08.125Z",
+          "dueDate": "2025-06-27T09:20:08.125Z",
+          "repaid": false,
+          "penaltyApplied": true,
+          "penaltyCount": 0
+        },
+        {
+          "loanId": "ac1f6a9b-5cb1-414a-b35f-1478994541c5",
+          "cardId": "2279aee4-3820-4ab1-bd9e-58447c7e3244",
+          "amount": 300000,
+          "takenAt": "2025-06-27T09:19:46.950Z",
+          "dueDate": "2025-07-07T09:19:46.950Z",
+          "repaid": true,
+          "penaltyApplied": false,
+          "penaltyCount": 0
+        },
+        {
+          "loanId": "9a167012-d4dd-4bc0-a706-a8c9c677aabb",
+          "cardId": "2279aee4-3820-4ab1-bd9e-58447c7e3244",
+          "amount": 300000,
+          "takenAt": "2025-06-27T09:19:42.962Z",
+          "dueDate": "2025-07-07T09:19:42.962Z",
+          "repaid": true,
+          "penaltyApplied": false,
+          "penaltyCount": 0
+        },
+        {
+          "loanId": "2d4ebc1d-7b14-4693-a3d4-49cf1df7227e",
+          "cardId": "2279aee4-3820-4ab1-bd9e-58447c7e3244",
+          "amount": 300000,
+          "takenAt": "2025-06-27T09:19:37.389Z",
+          "dueDate": "2025-07-07T09:19:37.389Z",
+          "repaid": true,
+          "penaltyApplied": false,
+          "penaltyCount": 0
+        }
+      ]
+    },
+    {
+      "id": "6291ac54-2d92-462b-8897-e175d0d05486",
+      "name": "12341",
+      "surname": "12341",
+      "password": "12341",
+      "cards": [
+        {
+          "id": "26e3108e-0fa8-4fa0-b99b-c30ea273f818",
+          "number": "CARD-194447",
+          "balance": 1000
+        }
+      ],
+      "rank": "support",
+      "banned": false
+    },
+    {
+      "id": "909c8d32-dcbe-4312-825f-2d3cd3182f9f",
+      "name": "admin",
+      "surname": "admin",
+      "password": "admin",
+      "cards": [
+        {
+          "id": "07a1ef91-9e55-499d-9d65-f0355debefc7",
+          "number": "CARD-189703",
+          "balance": 1000
+        }
+      ],
+      "rank": "user",
+      "banned": false
+    },
+    {
+      "id": "f9f59a60-bde1-4b78-a629-f3a073eb21bc",
+      "name": "12341",
+      "surname": "12341",
+      "password": "12341",
+      "cards": [
+        {
+          "id": "9d364db1-5b51-456b-9cc1-f4b7e49d9a0b",
+          "number": "CARD-227614",
+          "balance": 1000
+        }
+      ],
+      "rank": "user",
+      "banned": false
+    },
+    {
+      "id": "5b4adc64-5d42-4f31-baf1-c1b718f10f9b",
+      "name": "12341",
+      "surname": "12341",
+      "password": "12341",
+      "cards": [
+        {
+          "id": "b9ee7742-33aa-4192-a5ad-a7deffca143c",
+          "number": "CARD-563052",
+          "balance": 1000
+        }
+      ],
+      "rank": "user",
+      "banned": false
+    }
+  ],
+  {
+    "id": "2801d4ff-a96d-4c4a-b20c-5eaa655b7387",
+    "name": "2",
+    "surname": "2",
+    "password": "2",
+    "cards": [
+      {
+        "id": "d1d0ae0c-80a1-496a-95dd-54480a657cba",
+        "number": "CARD-653485",
+        "balance": 367
+      },
+      {
+        "id": "7139ba16-fa64-400f-a0a3-2c7c2a3f19ec",
+        "number": "CARD-953564",
+        "balance": 333
+      }
+    ],
+    "rank": "ga_admin",
+    "banned": false,
+    "createdAt": "2025-06-28T12:22:17.539Z"
+  },
+  {
+    "id": "bdfd0154-925b-4012-8514-e0875c02f01d",
+    "name": "annecy",
+    "surname": "annecyvich",
+    "password": "annecy",
+    "cards": [
+      {
+        "id": "772373a3-eda6-4ce2-a01c-173472133b73",
+        "number": "CARD-178692",
+        "balance": 1000
+      }
+    ],
+    "rank": "admin",
+    "banned": false,
+    "createdAt": "2025-07-08T17:47:43.374Z"
+  },
+  {
+    "id": "ed519a6e-e9b6-412b-9331-1e18926ac16d",
+    "name": "12334",
+    "surname": "12334",
+    "password": "12334",
+    "cards": [
+      {
+        "id": "c2cfa048-7039-4e03-b343-fdba29601139",
+        "number": "CARD-882762",
+        "balance": 301000
+      }
+    ],
+    "rank": "ga_admin",
+    "banned": false,
+    "createdAt": "2025-08-06T20:00:21.128Z",
+    "loans": []
+  },
+  {
+    "id": "a5bcfd3d-61f4-4bc0-910b-798fb3be4b96",
+    "name": "1234",
+    "surname": "1234",
+    "password": "1234",
+    "cards": [
+      {
+        "id": "8395a6ce-b70f-4ce9-96c1-7ba0c2195123",
+        "number": "CARD-773025",
+        "balance": 1000
+      }
+    ],
+    "rank": "ga_admin",
+    "banned": false,
+    "createdAt": "2025-09-16T15:08:44.171Z"
+  }
+]

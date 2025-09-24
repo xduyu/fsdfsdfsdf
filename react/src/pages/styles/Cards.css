@@ -1,0 +1,129 @@
+.contentB {
+}
+
+.rigthBlock {
+}
+
+.rbnch2 {
+    font-weight: 700;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #000000;
+    font-family: 'Neue Machina Regular', sans-serif;
+}
+
+.rigthBlock ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.rigthBlock li {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+    font-family: 'Neue Machina Regular', sans-serif;
+    font-size: 16px;
+    color: #333;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.takeLoan{
+    font-weight: 700;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #000000;
+    font-family: 'Neue Machina Regular', sans-serif;
+}
+.takeLoanP{
+    color: #333;
+    font-family: 'Neue Machina Regular', sans-serif;
+    font-size: 16px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-weight: 500;
+    text-align: left;
+}
+
+.loanInput{
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: 'Neue Machina Regular', sans-serif;
+    font-size: 16px;
+    color: #333;
+    box-sizing: border-box;
+}
+
+.loanButton{
+    margin-left: 0;
+}
+
+.loanSelect{
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: 'Neue Machina Regular', sans-serif;
+    font-size: 16px;
+    color: #333;
+    box-sizing: border-box;
+    margin-top: 10px;
+}
+
+.rbnc {
+    color: #333;
+    font-family: 'Neue Machina Regular', sans-serif;
+    font-size: 16px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-weight: 500;
+    text-align: left;
+}
+
+.rigthBlock li:hover {
+    cursor: pointer;
+    background-color: #f0f0f0;
+}
+
+.rigthBlock label {
+    display: block;
+    margin-bottom: 10px;
+    font-family: 'Neue Machina Regular', sans-serif;
+    font-size: 16px;
+    color: #333;
+}
+.rigthBlock input[type="radio"] {
+    margin-right: 10px;
+    accent-color: #000000;
+}
+
+.rigthBlock button {
+    cursor: pointer;
+    margin-top: 30px;
+    font-family: 'Neue Machina Regular', sans-serif;
+    color: #000000;
+    border-radius: 10px;
+    font-weight: 500;
+    background-color: transparent;
+    border: 1px solid #ccc;
+    padding: 10px 20px;
+    max-width: 300px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.rigthBlock button:hover {
+    color: white;
+    background-color: #000000;
+}
+
+.rigthBlock p {
+}
+
+@media (max-width: 600px) {
+  .rigthBlock {
+    padding: 25px;
+    border-radius: 12px;
+  }
+}

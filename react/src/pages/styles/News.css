@@ -1,0 +1,182 @@
+.newsPage {
+    gap: 30px;
+    display: flex;
+}
+
+.newsH2 {
+    font-size: 3rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #222;
+    font-family: 'neue machina regular', sans-serif;
+}
+
+.newsP {
+    margin: 0 0 24px 0;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #333;
+    font-family: 'neue machina regular', sans-serif;
+}
+
+.newsItem {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+}
+
+.newsTitle {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #222;
+    font-family: 'neue machina regular', sans-serif;
+}
+
+.newsContent {
+    font-size: 1.1rem;
+    color: #343434;
+    margin-bottom: 16px;
+    font-family: 'neue machina regular', sans-serif;
+    white-space: pre-line; /* переносы строк в тексте */
+}
+
+.newsAuthor {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 16px;
+    font-family: 'neue machina regular', sans-serif;
+}
+
+.rankNewsAuthor {
+    border-radius: 5px;
+    padding: 2px 8px;
+    color: #e74c3c;
+    border: 2px solid #e74c3c;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.newsAdminButtons {
+    display: flex;
+    gap: 10px;
+}
+
+.newsAdminButtonDelete {
+    background-color: transparent;
+    border: 1px solid #e74c3c;
+    color: #e74c3c;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'neue machina regular', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.newsAdminButtonDelete:hover {
+    background: #a12012;
+    color: #fff;
+}
+
+.newsAdminButtonEdit {
+    background-color: transparent;
+    border: 1px solid #3498db;
+    color: #3498db;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'neue machina regular', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.newsAdminButtonEdit:hover {
+    background-color: #2980b9;
+    color: white;
+}
+
+.editNewsForm input,
+.editNewsForm textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: 'neue machina regular', sans-serif;
+    font-size: 1rem;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+.editNewsForm textarea {
+    min-height: 120px;
+}
+
+.editNewsForm button {
+    background-color: transparent;
+    margin-right: 10px;
+    padding: 8px 20px;
+    font-family: 'neue machina regular', sans-serif;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.editNewsForm button:first-of-type {
+    border: 1px solid #3498db;
+    color: #3498db;
+}
+
+.editNewsForm button:first-of-type:hover {
+    background-color:#2980b9;
+    color: white;
+}
+
+.editNewsForm button:last-of-type {
+    background-color: transparent;
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+}
+
+.editNewsForm button:last-of-type:hover {
+    background-color: #a12012;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .newsPage {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .newsMainContent {
+        padding: 20px;
+    }
+
+    .newsH2 {
+        font-size: 2.5rem;
+    }
+
+    .newsTitle {
+        font-size: 1.8rem;
+    }
+
+    .newsConent {
+        font-size: 1rem;
+    }
+
+    .newsAuthor {
+        font-size: 0.85rem;
+        gap: 8px;
+    }
+
+    .newsAdminButtonDelete,
+    .newsAdminButtonEdit {
+        padding: 6px 12px;
+        font-size: 0.9rem;
+    }
+}

@@ -1,0 +1,493 @@
+const express = require('express')
+const cors = require('cors')
+const fs = require('fs')
+const { v4: uuidv4 } = require('uuid');
+const app = express()
+const port = 1337
+
+app.use(cors())
+app.use(express.json())
+app.use(express.static('./dist'))
+
+// Вспомогательные функции:
+function loadUsers() {
+  return JSON.parse(fs.readFileSync('users.json', 'utf8'))
+}
+
+function saveUsers(users) {
+  fs.writeFileSync('users.json', JSON.stringify(users, null, 2))
+}
+
+function loadTransactions() {
+  return JSON.parse(fs.readFileSync('transactions.json', 'utf8'))
+}
+
+function saveTransactions(transactions) {
+  fs.writeFileSync('transactions.json', JSON.stringify(transactions, null, 2))
+}
+
+function loadAdminLogs() {
+  try {
+    return JSON.parse(fs.readFileSync('admin_logs.json', 'utf8'))
+  } catch {
+    return []
+  }
+}
+
+function saveAdminLogs(data) {
+  fs.writeFileSync('admin_logs.json', JSON.stringify(data, null, 2))
+}
+
+function loadCards() {
+  return JSON.parse(fs.readFileSync('cards_list.json', 'utf8'))
+}
+
+function loadCryptos() {
+  try {
+    return JSON.parse(fs.readFileSync('cryptos.json', 'utf8'))
+  } catch {
+    return []
+  }
+}
+
+function saveCryptos(cryptos) {
+  fs.writeFileSync('cryptos.json', JSON.stringify(cryptos, null, 2))
+}
+
+// Маршруты:
+
+app.get('/data', (req, res) => {
+  res.json({ message: "errorServer" })
+})
+
+app.get('/user-list', (req, res) => {
+  const userList = loadUsers()
+  res.json({ message: userList })
+})
+
+app.post('/createUser', (req, res) => {
+  const { name, surname, password } = req.body
+  const users = loadUsers()
+
+  const newUser = {
+    id: uuidv4(),
+    name,
+    surname,
+    password,
+    rank: 'user',
+    banned: false,
+    cards: [{
+      id: uuidv4(),
+      number: `CARD-${Math.floor(Math.random() * 1000000)}`,
+      balance: 1000
+    }]
+  }
+
+  users.push(newUser)
+  saveUsers(users)
+  res.json({ message: "Пользователь создан", user: newUser })
+})
+
+app.post('/login', (req, res) => {
+  const { name, surname, password } = req.body
+  const users = loadUsers()
+
+  const user = users.find(u => u.name === name && u.surname === surname)
+  if (!user) return res.json({ message: 'Пользователь не найден' })
+  if (user.password !== password) return res.json({ message: 'Неверный пароль' })
+
+  res.json({
+    message: "Успешный вход",
+    user: { name: user.name, surname: user.surname, rank: user.rank }
+  })
+})
+
+app.post('/deleteTicket', (req, res) => {
+  const { id, username } = req.body;
+
+  if (!id || !username) {
+    return res.status(400).json({ message: 'Недостаточно данных для удаления' });
+  }
+
+  const tickets = JSON.parse(fs.readFileSync('tickets.json', 'utf8'));
+  const users = JSON.parse(fs.readFileSync('users.json', 'utf8'));
+
+  const user = users.find(u => u.name === username);
+
+  if (!user || (user.rank !== 'admin' && user.rank !== 'ga_admin')) {
+    return res.status(403).json({ message: 'Недостаточно прав' });
+  }
+
+  const ticketIndex = tickets.findIndex(t => t.id === id);
+  if (ticketIndex === -1) {
+    return res.status(404).json({ message: 'Тикет не найден' });
+  }
+
+  tickets.splice(ticketIndex, 1);
+
+  fs.writeFileSync('tickets.json', JSON.stringify(tickets, null, 2));
+  res.json({ message: 'Тикет успешно удалён' });
+});
+
+app.get('/getTickets/:username', (req, res) => {
+  const { username } = req.params;
+  const users = JSON.parse(fs.readFileSync('users.json', 'utf-8'));
+  const tickets = JSON.parse(fs.readFileSync('tickets.json', 'utf-8'));
+
+  const currentUser = users.find(u => u.name === username);
+  if (!currentUser) return res.status(404).json({ message: "Пользователь не найден" });
+
+  if (currentUser.rank === 'admin' || currentUser.rank === 'support' || currentUser.rank === 'ga_admin') {
+    return res.json({ tickets }); // видит все
+  } else {
+    const userTickets = tickets.filter(t => t.author === username);
+    return res.json({ tickets: userTickets });
+  }
+});
+
+app.post('/updateTicket', (req, res) => {
+  const { id, title, status, username } = req.body;
+  const users = JSON.parse(fs.readFileSync('users.json', 'utf-8'));
+  const tickets = JSON.parse(fs.readFileSync('tickets.json', 'utf-8'));
+
+  const currentUser = users.find(u => u.name === username);
+  if (!currentUser || (currentUser.rank !== 'admin' && currentUser.rank !== 'support' && currentUser.rank !== 'ga_admin')) {
+    return res.status(403).json({ message: "Нет прав" });
+  }
+
+  const ticket = tickets.find(t => t.id === id);
+  if (!ticket) return res.status(404).json({ message: "Тикет не найден" });
+
+  ticket.title = title || ticket.title;
+  ticket.status = status || ticket.status;
+
+  fs.writeFileSync('tickets.json', JSON.stringify(tickets, null, 2));
+  res.json({ message: "Тикет обновлен", ticket });
+});
+
+app.post('/addTicketMessage', (req, res) => {
+  const { ticketId, sender, text } = req.body
+
+  // Загрузка пользователей (с рангами)
+  const users = JSON.parse(fs.readFileSync('users.json', 'utf8'))
+  const user = users.find(u => u.name === sender)
+  const senderRank = user ? user.rank : 'user' // дефолтный ранг
+
+  const tickets = JSON.parse(fs.readFileSync('tickets.json', 'utf8'))
+  const ticket = tickets.find(t => t.id === ticketId)
+
+  if (!ticket) return res.status(404).json({ message: 'Тикет не найден' })
+
+  const message = {
+    sender,
+    text,
+    time: new Date().toISOString(),
+    rank: senderRank.toLowerCase()
+  }
+
+  ticket.messages = ticket.messages || []
+  ticket.messages.push(message)
+
+  fs.writeFileSync('tickets.json', JSON.stringify(tickets, null, 2))
+
+  res.json({ message })
+})
+
+app.get('/getTicketById/:id', (req, res) => {
+  const id = Number(req.params.id)
+  const tickets = JSON.parse(fs.readFileSync('tickets.json', 'utf8'))
+  const ticket = tickets.find(t => t.id === id)
+  if (!ticket) return res.status(404).json({ message: 'Не найден' })
+  res.json({ ticket })
+})
+
+app.get('/get/:username', (req, res) => {
+  const username = req.params.username
+  const users = loadUsers()
+  const user = users.find(u => u.name === username)
+  if (!user) return res.status(404).json({ message: 'Пользователь не найден' })
+  res.json(user)
+})
+
+// Переводы между картами
+app.post('/transfer', (req, res) => {
+  const { fromUsername, fromCardId, toCardNumber, amount } = req.body
+  const users = loadUsers()
+  const transactions = loadTransactions()
+
+  const sender = users.find(u => u.name === fromUsername)
+  if (!sender) return res.status(400).json({ message: 'Отправитель не найден' })
+
+  const fromCard = sender.cards.find(c => c.id === fromCardId)
+  if (!fromCard) return res.status(400).json({ message: 'Карта отправителя не найдена' })
+
+  const receiverUser = users.find(u => u.cards.some(c => c.number === toCardNumber))
+  if (!receiverUser) return res.status(400).json({ message: 'Карта получателя не найдена' })
+
+  const toCard = receiverUser.cards.find(c => c.number === toCardNumber)
+
+  if (fromCard.balance < amount) return res.status(400).json({ message: 'Недостаточно средств' })
+
+  fromCard.balance -= amount
+  toCard.balance += amount
+
+  saveUsers(users)
+
+  const newTransaction = {
+    id: uuidv4(),
+    fromUsername,
+    fromCardNumber: fromCard.number,
+    toUsername: receiverUser.name,
+    toCardNumber: toCard.number,
+    amount,
+    timestamp: new Date().toISOString()
+  }
+  transactions.unshift(newTransaction)
+  saveTransactions(transactions)
+
+  res.json({ message: 'Перевод выполнен успешно' })
+})
+
+// Получение истории переводов
+app.get('/transactions/:username', (req, res) => {
+  const username = req.params.username
+  const transactions = loadTransactions()
+  const userTransactions = transactions.filter(t => t.fromUsername === username || t.toUsername === username)
+  res.json(userTransactions)
+})
+
+// Админская выдача денег
+app.post('/adminPayToCard', (req, res) => {
+  const { username, cardId, amount, adminName } = req.body
+
+  if (!username || !cardId || !amount || !adminName) {
+    return res.status(400).json({ message: 'Недостаточно данных' })
+  }
+
+  const users = loadUsers()
+  const adminUser = users.find(u => u.name === adminName)
+  if (!adminUser || (adminUser.rank !== 'admin' && adminUser.rank !== 'ga_admin')) {
+    return res.status(403).json({ message: 'Нет прав' })
+  }
+
+  const targetUser = users.find(u => u.name === username)
+  if (!targetUser) return res.status(404).json({ message: 'Пользователь не найден' })
+
+  const targetCard = targetUser.cards.find(c => c.id === cardId)
+  if (!targetCard) return res.status(404).json({ message: 'Карта не найдена' })
+
+  const sum = Number(amount)
+  if (isNaN(sum) || sum <= 0) return res.status(400).json({ message: 'Некорректная сумма' })
+
+  targetCard.balance += sum
+  saveUsers(users)
+
+  let adminLogs = loadAdminLogs()
+  adminLogs.unshift({
+    id: uuidv4(),
+    admin: adminName,
+    user: username,
+    cardId,
+    amount: sum,
+    action: 'adminPayToCard',
+    timestamp: new Date().toISOString()
+  })
+  saveAdminLogs(adminLogs)
+
+  res.json({ message: 'Деньги успешно зачислены', newBalance: targetCard.balance })
+})
+
+// Получение карт пользователя
+app.get('/getUserCards/:name', (req, res) => {
+  const { name } = req.params
+  const users = loadUsers()
+  const user = users.find(u => u.name === name)
+  if (!user) return res.status(404).json({ message: 'Пользователь не найден' })
+  res.json({ cards: user.cards })
+})
+
+// Заказ новой карты
+app.post('/orderNewCard', (req, res) => {
+  const { username, payFromCardId, amount } = req.body
+
+  if (!username || !payFromCardId || !amount) {
+    return res.status(400).json({ message: 'Недостаточно данных' })
+  }
+
+  const users = loadUsers()
+  const user = users.find(u => u.name === username)
+  if (!user) return res.status(404).json({ message: 'Пользователь не найден' })
+
+  const payCard = user.cards.find(c => c.id === payFromCardId || c.number === payFromCardId)
+  if (!payCard) return res.status(404).json({ message: 'Карта не найдена' })
+
+  if (payCard.balance < amount) return res.status(400).json({ message: 'Недостаточно средств' })
+
+  payCard.balance -= amount
+
+  const newCard = {
+    id: uuidv4(),
+    number: `CARD-${Math.floor(100000 + Math.random() * 900000)}`,
+    balance: 0
+  }
+
+  user.cards.push(newCard)
+  saveUsers(users)
+
+  res.json({ message: 'Новая карта заказана успешно', newCard })
+})
+
+// Получение криптовалют
+app.get('/cryptos', (req, res) => {
+  const cryptos = loadCryptos()
+  res.json(cryptos)
+})
+
+// Покупка крипты
+app.post('/buyCrypto', (req, res) => {
+  const { username, cardId, cryptoId, amountCrypto } = req.body
+
+  if (!username || !cardId || !cryptoId || !amountCrypto || amountCrypto <= 0) {
+    return res.status(400).json({ message: 'Некорректные данные' })
+  }
+
+  const users = loadUsers()
+  const cryptos = loadCryptos()
+
+  const user = users.find(u => u.name === username)
+  if (!user) return res.status(404).json({ message: 'Пользователь не найден' })
+
+  const card = user.cards.find(c => c.id === cardId)
+  if (!card) return res.status(404).json({ message: 'Карта не найдена' })
+
+  const crypto = cryptos.find(c => c.id === cryptoId)
+  if (!crypto) return res.status(404).json({ message: 'Криптовалюта не найдена' })
+
+  const totalUsd = amountCrypto * crypto.price
+  if (card.balance < totalUsd) return res.status(400).json({ message: 'Недостаточно средств' })
+
+  card.balance -= totalUsd
+
+  user.cryptos = user.cryptos || []
+  const existingCrypto = user.cryptos.find(c => c.cryptoId === cryptoId)
+  if (existingCrypto) {
+    existingCrypto.amountCrypto += amountCrypto
+  } else {
+    user.cryptos.push({ cryptoId, cryptoName: crypto.name, amountCrypto })
+  }
+
+  saveUsers(users)
+
+  res.json({ message: 'Криптовалюта куплена успешно' })
+})
+
+// Продажа крипты
+app.post('/sellCrypto', (req, res) => {
+  const { username, cardId, cryptoId, amountCrypto } = req.body
+
+  if (!username || !cardId || !cryptoId || !amountCrypto || amountCrypto <= 0) {
+    return res.status(400).json({ message: 'Некорректные данные' })
+  }
+
+  const users = loadUsers()
+  const cryptos = loadCryptos()
+
+  const user = users.find(u => u.name === username)
+  if (!user) return res.status(404).json({ message: 'Пользователь не найден' })
+
+  const card = user.cards.find(c => c.id === cardId)
+  if (!card) return res.status(404).json({ message: 'Карта не найдена' })
+
+  const crypto = cryptos.find(c => c.id === cryptoId)
+  if (!crypto) return res.status(404).json({ message: 'Криптовалюта не найдена' })
+
+  user.cryptos = user.cryptos || []
+  const userCrypto = user.cryptos.find(c => c.cryptoId === cryptoId)
+  if (!userCrypto || userCrypto.amountCrypto < amountCrypto) {
+    return res.status(400).json({ message: 'Недостаточно криптовалюты для продажи' })
+  }
+
+  const amountUsd = amountCrypto * crypto.price
+
+  card.balance += amountUsd
+  userCrypto.amountCrypto -= amountCrypto
+
+  if (userCrypto.amountCrypto <= 0) {
+    user.cryptos = user.cryptos.filter(c => c.cryptoId !== cryptoId)
+  }
+
+  saveUsers(users)
+
+  res.json({ message: 'Криптовалюта успешно продана' })
+})
+
+app.post('/createTicket', (req, res) => {
+  const { author, title, deviceId, text } = req.body;
+
+  const users = JSON.parse(fs.readFileSync('users.json', 'utf-8'));
+  const user = users.find(u => u.name === author);
+
+  if (!user) return res.status(404).json({ error: 'User not found' });
+  if (user.banned) return res.status(403).json({ error: 'User is banned' });
+
+  const tickets = JSON.parse(fs.readFileSync('tickets.json', 'utf-8'));
+  const maxId = tickets.length > 0 ? Math.max(...tickets.map(t => t.id)) : 0;
+
+  const newTicket = {
+    id: maxId + 1,
+    author,
+    title,
+    status: "Open",
+    deviceId,
+    createdAt: new Date().toISOString(),
+    messages: []
+  };
+
+  if (text && text.trim()) {
+    newTicket.messages.push({
+      sender: author,
+      text: text.trim(),
+      time: new Date().toISOString()
+    });
+  }
+
+  tickets.unshift(newTicket);
+  fs.writeFileSync('tickets.json', JSON.stringify(tickets, null, 2));
+
+  res.json({ message: "Тикет создан", ticket: newTicket });
+});
+
+
+app.post('/banUser', (req, res) => {
+  const { id } = req.body
+  const users = loadUsers()
+  const user = users.find(u => u.id === id)
+  if (!user) return res.status(404).json({ error: 'User not found' })
+  user.banned = true
+  saveUsers(users)
+  res.json({ message: 'User banned' })
+})
+
+app.post('/unbanUser', (req, res) => {
+  const { id } = req.body
+  const users = loadUsers()
+  const user = users.find(u => u.id === id)
+  if (!user) return res.status(404).json({ error: 'User not found' })
+  user.banned = false
+  saveUsers(users)
+  res.json({ message: 'User unbanned' })
+})
+
+app.post('/changeRank', (req, res) => {
+  const { id, rank } = req.body
+  const users = loadUsers()
+  const user = users.find(u => u.id === id)
+  if (!user) return res.status(404).json({ error: 'User not found' })
+  user.rank = rank
+  saveUsers(users)
+  res.json({ message: 'Rank updated' })
+})
+
+app.listen(port, () => {
+  console.log(`Сервер работает на порту ${port} || http://localhost:${port}`)
+})

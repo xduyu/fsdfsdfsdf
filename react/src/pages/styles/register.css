@@ -1,0 +1,65 @@
+.register {
+  max-width: 400px;
+  margin: 60px auto;
+  padding: 30px 25px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+  text-align: center;
+  font-family: 'Neue Machina Regular', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.register:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.register h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: #000;
+}
+
+.register form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.register input {
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: 1.5px solid #ccc;
+  border-radius: 12px;
+  transition: border-color 0.3s ease;
+}
+
+.register input:focus {
+  border-color: #000;
+  outline: none;
+}
+
+.register button {
+  font-family: 'Neue Machina Regular', sans-serif;
+  padding: 12px 20px;
+  font-size: 1rem;
+  background-color: #000000;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+
+.register button:hover {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1.5px solid #000000;
+}
+
+.register p {
+  margin-top: 12px;
+  font-weight: 500;
+}

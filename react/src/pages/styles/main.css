@@ -1,0 +1,385 @@
+.transaction-item{
+    display: flex;
+    flex-direction: column;
+    padding: 5px;
+    margin-bottom: 5px;
+}
+
+.main__page {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  gap: 40px;
+}
+
+.transactions-block{
+    display: flex;
+}
+
+ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.crypto {
+  flex: 1 1 300px;
+  display: flex;
+}
+
+.crypto > h3 {
+  text-align: left;
+}
+
+.crypto-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.infoBannerBlock {
+  color: white;
+}
+
+
+.crypto-card {
+  max-width: 200px;
+  min-width: 200px; /* фиксированная ширина, чтобы все карточки были одинаковыми */
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #fff;
+  word-break: break-word;    
+  overflow-wrap: break-word; 
+}
+
+.transactions-block {
+  display: flex;
+  flex-wrap: wrap;  /* добавляем обертку на случай узких экранов */
+  gap: 40px;
+  justify-content: space-between;
+  margin-top: 30px;
+}
+
+.contentСP{
+    gap: 40px;
+    display: flex;
+}
+
+.blockCryptoItems {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start; /* чтобы карточки были всегда по центру */
+  gap: 10px;
+  width: 100%;
+}
+@media (max-width: 600px) {
+  .main__page,
+  .contentB,
+  .blockList,
+  .contentDI,
+  .contentСP,
+  .transactions-block,
+  .contentS {
+    display: block;
+  }
+  .banned{
+    padding: 10px;
+    position: relative;
+    top: 30px;
+  }
+}
+.main__page {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Правая часть */
+.rigthBlock {
+  flex: 1;
+  padding-top: 20px;
+}
+
+/* Баннер */
+.banner {
+  position: relative;
+  overflow: hidden;
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  color: #fff;
+  margin-bottom: 30px;
+  background: url('https://www.visitdubai.com/-/media/images/leisure/detail-pages/explore-dubai/1-3-dubai-neighbourhoods-t34/dubai-neighborhood-business-bay.jpg') no-repeat center center/cover;
+  transition: all 0.3s ease;
+}
+
+.banner:hover {
+  padding: 110px 40px;
+}
+
+.banner::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5); /* затемнение 50% */
+  z-index: 0;
+}
+
+.banner > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+.h2_IBB_BB {
+  font-family: 'Neue Machina Regular', sans-serif;
+  font-size: 32px;
+  margin: 0;
+}
+
+.username {
+  font-family: "Neue Machina Regular", sans-serif;
+  font-weight: 800;;
+  color: rgb(236, 236, 236);
+}
+
+.info-user-main{
+  font-size: 15px;
+  color: rgb(216, 216, 216);
+}
+
+.bannedblock {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.banned {
+  background: #ff3b3b;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.frozen{
+  background: #3d8396;
+  padding: 4px 8px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+
+/* Баланс */
+.balance-block {
+  text-align: left;
+  font-size: 20px;
+  /* margin-bottom: 90px; */
+}
+/* Для более красивого скролла в Chrome */
+.transaction-history::-webkit-scrollbar {
+  width: 8px;
+}
+.transaction-history::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 4px;
+}
+.transaction-history::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+/* Карты */
+.mfw {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.card-item {
+  background: rgb(255, 255, 255);
+  color: black;
+  padding: 20px;
+  border-radius: 16px;
+  border: 2px solid #eaeaea;
+  /* box-shadow: 0 8px 20px rgba(0,0,0,0.15); */
+  transition: all 0.2s ease;
+}
+
+.card-item:hover {
+  transition: all 0.2s ease;
+  transform: translateY(-5px);
+}
+
+.card-item button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: none;
+  border: 1px solid #000000;
+  background: #ffffff;
+  color: #333;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.card-item button:hover {
+  background: #000000;
+  color: white;
+}
+
+/* Форма перевода */
+.transfer-form {
+  margin: 30px auto;
+  padding: 20px;
+  max-width: 400px;
+  background: #f9fafb;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.transfer-form h4 {
+  margin-top: 0;
+}
+
+.transfer-form input {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.transfer-form button {
+  padding: 10px 20px;
+  margin-right: 10px;
+  background: #4facfe;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.transfer-form button:hover {
+  background: #00c6ff;
+}
+
+.transfer-message {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+/* История транзакций */
+.transactions-block {
+  margin-top: 30px;
+  gap: 40px;
+}
+
+.transaction-item, .crypto-item {
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.transaction-history {
+  flex: 1 1 0;  /* адаптивная ширина */
+  border-radius: 12px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+.transaction-item{
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+.blockCryptoItems{
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+
+/* Фон картинки всегда под всеми слоями */
+.crypto-background {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 0;
+  transform: translate(-50%, -50%);
+}
+
+/* Затемняющий слой - изначально прозрачный */
+.crypto-item::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0,0,0,0); /* прозрачный */
+  z-index: 1;
+  pointer-events: none;
+  transition: background-color 0.3s ease;
+}
+
+.crypto-item {
+  font-family: "Unbounded", sans-serif;
+  position: relative;
+  width: 100px;
+  height: 100px;
+  border: 2px solid #ebebeb;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  margin-bottom: 15px;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+}
+
+/* При ховере крипты */
+.crypto-item:hover {
+  transform: translateY(-5px);
+  color: white;
+}
+
+.crypto-item:hover::before {
+  background-color: rgba(0,0,0,0.5);
+}
+
+.crypto-item:hover .crypto-label {
+  color: white;
+}
+/* Блок при бане */
+.banned_mfw {
+  text-align: center;
+  padding: 40px;
+  font-size: 20px;
+  color: #999;
+}
+
+/* Мобайл адаптация */
+@media (max-width: 600px) {
+  .transactions-block {
+    flex-direction: column;
+    gap: 30px;
+  }
+  .crypto {
+    align-items: center;
+  }
+  .blockCryptoItems {
+    justify-content: center;
+  }
+}

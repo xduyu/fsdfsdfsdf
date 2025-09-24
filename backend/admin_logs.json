@@ -1,0 +1,38 @@
+[
+  {
+    "id": "0923d5c9-c397-468d-8244-3d02e352a84e",
+    "admin": "1",
+    "user": "1",
+    "cardId": "2279aee4-3820-4ab1-bd9e-58447c7e3244",
+    "amount": 300000,
+    "action": "adminPayToCard",
+    "timestamp": "2025-06-26T19:39:33.483Z"
+  },
+  {
+    "id": "95c1b24a-2e10-489d-bb15-ca6d3fb2f08a",
+    "admin": "admin",
+    "user": "admin",
+    "cardId": "cb795304-d69e-4c2e-967f-edc7b5dfed79",
+    "amount": 100000,
+    "action": "adminPayToCard",
+    "timestamp": "2025-06-26T14:59:54.951Z"
+  },
+  {
+    "id": "f51695a3-e5ab-408d-811a-8f2aab288e5b",
+    "admin": "1",
+    "user": "1",
+    "cardId": "e7c1fcca-9101-41ab-b65d-9aff583ca652",
+    "amount": 6340.58,
+    "action": "adminPayToCard",
+    "timestamp": "2025-06-25T11:34:28.702Z"
+  },
+  {
+    "id": "47fdbe32-a1c1-410c-9b0d-0dfff9d5586d",
+    "admin": "Still",
+    "user": "Still",
+    "cardId": "e5d84586-01c2-45ca-8fb7-22e26b517ced",
+    "amount": 10000000,
+    "action": "adminPayToCard",
+    "timestamp": "2025-06-23T10:40:53.806Z"
+  }
+]

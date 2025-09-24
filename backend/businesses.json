@@ -1,0 +1,22 @@
+[
+  { "id": "biz1", "name": "Кофейня", "price": 500, "income": 20 },
+  { "id": "biz2", "name": "Автомойка", "price": 1000, "income": 35 },
+  { "id": "biz3", "name": "Пекарня", "price": 700, "income": 25 },
+  { "id": "biz4", "name": "Фитнес-зал", "price": 1500, "income": 50 },
+  { "id": "biz5", "name": "Ресторан", "price": 3000, "income": 80 },
+  { "id": "biz6", "name": "Книжный магазин", "price": 800, "income": 22 },
+  { "id": "biz7", "name": "Парикмахерская", "price": 600, "income": 18 },
+  { "id": "biz8", "name": "Салон красоты", "price": 1200, "income": 40 },
+  { "id": "biz9", "name": "Автосервис", "price": 2000, "income": 60 },
+  { "id": "biz10", "name": "Турагентство", "price": 900, "income": 28 },
+  { "id": "biz11", "name": "Интернет-магазин", "price": 2500, "income": 70 },
+  { "id": "biz12", "name": "Флористика", "price": 400, "income": 15 },
+  { "id": "biz13", "name": "Пиццерия", "price": 1100, "income": 38 },
+  { "id": "biz14", "name": "Строительная компания", "price": 4000, "income": 90 },
+  { "id": "biz15", "name": "Автомат по продаже кофе", "price": 300, "income": 10 },
+  { "id": "biz16", "name": "Химчистка", "price": 850, "income": 27 },
+  { "id": "biz17", "name": "Такси", "price": 1300, "income": 45 },
+  { "id": "biz18", "name": "Кинотеатр", "price": 3500, "income": 75 },
+  { "id": "biz19", "name": "Клининговая компания", "price": 1400, "income": 48 },
+  { "id": "biz20", "name": "Образовательный центр", "price": 1800, "income": 55 }
+]
